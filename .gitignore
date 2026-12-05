@@ -1,0 +1,22 @@
+# Visual Studio / .NET derleme çıktıları ve kullanıcıya özel dosyalar
+.vs/
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+*.user
+*.suo
+*.rsuser
+*.cache
+*.tmp
+TestResults/
+packages/
+.idea/
+.vscode/
+Thumbs.db
+
+# Veri seti büyük olduğu için depoya eklenmez (veri_seti_hazirla.ps1 ile indirilir)
+VeriSeti/
+*.tgz
+# Toplu tahmin sonuçları
+tahmin-sonuclari*.csv
