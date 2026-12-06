@@ -48,7 +48,7 @@ Eğitilmiş model `ImageClassifier\Model\model.zip` olarak depoda bulunur; uygul
 ## Uygulamanın temel özellikleri
 
 - En az iki (bu projede **üç**) kategori içeren etiketli veri setiyle **kodla model eğitimi**; eğitim günlüğü ve test doğruluğu arayüzde gösterilir
-- **Görüntü seçme** ve seçilen görüntünün **PictureBox**'ta gösterilmesi
+- **Görüntü seçme** ve seçilen görüntünün **PictureBox**'ta gösterilmesi; görüntü dosyası resim alanına **sürükleyip bırakılarak** da tahmin edilebilir
 - **Tahmin edilen etiket** ve **güven skoru (olasılık)**; güven %60'ın altındaysa "düşük güven" uyarısı
 - **Hata yönetimi:** model dosyası yok/bozuk, görüntü dosyası yok, desteklenmeyen veya bozuk görüntü, veri klasörü yok veya tek kategori içeriyor → uygulama kapanmadan anlaşılır mesaj
 - Uzun işlemler (`Tahminle`, `Egit`) `Task.Run` ile arka planda çalışır; arayüz donmaz, durum çubuğunda ilerleme gösterilir

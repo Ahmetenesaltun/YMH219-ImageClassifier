@@ -20,6 +20,11 @@ namespace ImageClassifier
             lvToplu.Columns.Add("Dosya", 230);
             lvToplu.Columns.Add("Tahmin", 120);
             lvToplu.Columns.Add("Güven", 90);
+
+            // Görüntü dosyasını sürükleyip resim alanına bırakarak da tahmin yapılabilir
+            picGoruntu.AllowDrop = true;
+            picGoruntu.DragEnter += picGoruntu_DragEnter;
+            picGoruntu.DragDrop += picGoruntu_DragDrop;
         }
 
         // ================= Açılış / kapanış =================
@@ -80,6 +85,29 @@ namespace ImageClassifier
                 return;
 
             await TekGoruntuTahminEtAsync(dialog.FileName);
+        }
+
+        // ================= Sürükle-bırak =================
+
+        private void picGoruntu_DragEnter(object? sender, DragEventArgs e)
+        {
+            e.Effect = !islemSuruyor && BirakilanGoruntu(e) != null ? DragDropEffects.Copy : DragDropEffects.None;
+        }
+
+        private async void picGoruntu_DragDrop(object? sender, DragEventArgs e)
+        {
+            string? yol = BirakilanGoruntu(e);
+            if (yol != null)
+                await TekGoruntuTahminEtAsync(yol);
+        }
+
+        /// <summary>Bırakılan tek bir görüntü dosyası varsa yolunu döndürür; aksi hâlde null.</summary>
+        private static string? BirakilanGoruntu(DragEventArgs e)
+        {
+            if (e.Data?.GetData(DataFormats.FileDrop) is string[] dosyalar &&
+                dosyalar.Length == 1 && VeriSetiOkuyucu.GoruntuDosyasiMi(dosyalar[0]))
+                return dosyalar[0];
+            return null;
         }
 
         private async Task TekGoruntuTahminEtAsync(string yol)
